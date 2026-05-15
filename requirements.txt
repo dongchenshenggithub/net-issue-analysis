@@ -1,0 +1,31 @@
+# Core Agent Framework
+langchain>=0.1.0
+langgraph
+langchain-community
+
+# AI Models & LLM (DeepSeek)
+langchain-deepseek
+openai
+
+# Local Embeddings (BAAI/bge-small-en-v1.5)
+sentence-transformers
+huggingface_hub
+
+# Vector Database
+chromadb
+
+# API Server
+fastapi
+uvicorn
+
+# Data Ingestion & Document Parsing
+unstructured[pdf,docx,md]
+pypdf
+python-magic
+python-multipart
+
+# Infrastructure & Tools
+python-dotenv
+requests
+jira
+pandas
