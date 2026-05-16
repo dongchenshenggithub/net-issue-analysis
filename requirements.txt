@@ -1,11 +1,9 @@
 # Core Agent Framework
 langchain>=0.1.0
-langgraph
 langchain-community
 
 # AI Models & LLM (DeepSeek)
 langchain-deepseek
-openai
 
 # Local Embeddings (BAAI/bge-small-en-v1.5)
 sentence-transformers
@@ -19,12 +17,7 @@ fastapi
 uvicorn
 
 # Light-weight Document Parsing (代替 unstructured)
-pypdf
-markdown
-python-multipart
 
 # Infrastructure & Tools
 python-dotenv
 requests
-jira
-pandas

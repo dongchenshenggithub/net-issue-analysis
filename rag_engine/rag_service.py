@@ -5,17 +5,21 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_deepseek import ChatDeepSeek
+from dotenv import load_dotenv
+load_dotenv()
 
 # --- 配置區 ---
 DOCS_PATH = "./docs"
 DB_PATH = "./rag_engine/chroma_db"
 # 使用本地 BGE 模型，這是目前 L2 排障最推薦的小型開源向量模型
-embedding_model = "BAAI/bge-small-en-v1.5"
+#embedding_model = "BAAI/bge-small-en-v1.5"
+embedding_model = os.path.abspath("./models/bge-small-en-v1.5")
+print(f"[*] Force loading Embedding Model from absolute path: {embedding_model}")
 
 # 1. 初始化本地 Embedding
 embeddings = HuggingFaceEmbeddings(
     model_name=embedding_model,
-    model_kwargs={'device': 'cpu'}
+    model_kwargs={'device': 'cpu'},
 )
 
 # 2. 初始化 DeepSeek (用於後續分析)
