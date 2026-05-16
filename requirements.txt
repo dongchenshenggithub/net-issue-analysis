@@ -18,10 +18,9 @@ chromadb
 fastapi
 uvicorn
 
-# Data Ingestion & Document Parsing
-unstructured[pdf,docx,md]
+# Light-weight Document Parsing (代替 unstructured)
 pypdf
-python-magic
+markdown
 python-multipart
 
 # Infrastructure & Tools

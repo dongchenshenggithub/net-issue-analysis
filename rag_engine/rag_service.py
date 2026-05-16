@@ -1,6 +1,6 @@
 import os
 from fastapi import FastAPI
-from langchain_community.document_loaders import DirectoryLoader, UnstructuredFileLoader
+from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -40,7 +40,7 @@ def ingest_docs():
     # 簡單邏輯：如果數據庫是空的才進行索引，避免重複
     # 或者你可以每次刪除舊數據：vector_db.delete_collection()
     print("[*] Checking for new Sinch internal documents...")
-    loader = DirectoryLoader(DOCS_PATH, glob="**/*.*", loader_cls=UnstructuredFileLoader)
+    loader = TextLoader(os.path.join(DOCS_PATH, "SMS_Gateway_Troubleshooting.md"))    
     docs = loader.load()
     
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
