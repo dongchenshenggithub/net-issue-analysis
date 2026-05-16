@@ -28,4 +28,4 @@ reports/*.md
 .DS_Store
 
 #忽略模型大文件
-model/
+models/
